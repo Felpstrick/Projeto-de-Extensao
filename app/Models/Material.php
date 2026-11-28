@@ -52,4 +52,16 @@ class Material extends Model
     {
         $this->update(['ativo' => false]);
     }
+
+    public const SERIES = [
+        '6º ano', '7º ano', '8º ano', '9º ano',
+        '1º ano (Ensino Médio)', '2º ano (Ensino Médio)', '3º ano (Ensino Médio)',
+        'Pré-vestibular',
+    ];
+
+    public const TIPOS = [
+        'lista_exercicios' => 'Lista de exercícios',
+        'revisao'          => 'Revisão',
+        'simulado'         => 'Simulado',
+    ];
 }

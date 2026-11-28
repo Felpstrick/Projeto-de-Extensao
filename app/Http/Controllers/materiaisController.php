@@ -10,7 +10,7 @@ class materiaisController extends Controller
     //
     public function materiais (){
         $materiais = Material::ativos()->get();
-        return view('auth.materiais', compact('materiais'));
+        return view('materiais', compact('materiais'));
     }
 }
 

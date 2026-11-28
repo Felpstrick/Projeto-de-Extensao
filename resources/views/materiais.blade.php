@@ -53,14 +53,15 @@
     <div class="vitrine-materiais">
 
         <div class="lista-materiais" id="listaMateriais">
-
-            @forelse($materiais as $material)
+            
+            @forelse ($materiais as $material)
                 <div class="card-material">
                     <div class="imagem-material">
-                        @if($material->arquivo_previa)
+                        @if ($material->arquivo_previa)
                             <img
                                 src="{{ asset('storage/' . $material->arquivo_previa) }}"
                                 alt="Prévia de {{ $material->titulo }}"
+                                loading="lazy"
                             >
                         @else
                             <span>Prévia indisponível</span>
@@ -68,14 +69,10 @@
                     </div>
 
                     <h6>{{ $material->titulo }}</h6>
-                    <p>
-                        R$ {{ number_format($material->preco, 2, ',', '.') }}
-                    </p>
+                    <p>R$ {{ number_format($material->preco, 2, ',', '.') }}</p>
                 </div>
-
             @empty
                 <p>Nenhum material disponível no momento.</p>
-
             @endforelse
         </div>
 

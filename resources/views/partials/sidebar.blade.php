@@ -60,8 +60,8 @@
                 </span>
 
                 <!-- CADASTRAR MATERIAL -->
-                <a href="{{ route('cadastroMaterial') }}"
-                   class="sidebar-link {{ request()->routeIs('cadastroMaterial', 'previewCadastroMaterial') ? 'active' : '' }}">
+                <a href="{{ route('admin.materiais.create') }}"
+                   class="sidebar-link {{ request()->routeIs('admin.materiais.create', 'admin.materiais.preview') ? 'active' : '' }}">
 
                     <i class="bi bi-plus-circle"></i>
                     Cadastrar material
