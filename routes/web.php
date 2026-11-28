@@ -43,15 +43,18 @@ Route::get('/dashboard', DashboardController::class)
     ->name('dashboard');
 
 // rotas de materiais e vendas da professora
-Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/cadastroMaterial', [
-        CadastroMaterialController::class,
-        'formCadastroMaterial'
-    ])->name('cadastroMaterial');
-});
+
 
 // ROTA TEMPORÁRIA PARA VISUALIZAÇÃO
 Route::get('/preview-cadastroMaterial', [
     CadastroMaterialController::class,
     'formCadastroMaterial'
 ])->name('previewCadastroMaterial');
+
+
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('materiais', CadastroMaterialController::class)
+        ->only(['index', 'create', 'store'])
+        ->parameters(['materiais' => 'material']);
+});
